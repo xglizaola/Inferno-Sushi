@@ -1,0 +1,673 @@
+/* =========================================
+       1. FUENTES Y VARIABLES BASE
+       ========================================= */
+@font-face {
+  font-family: "Time Machino";
+  src: url("ext/Time Machino.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --accent-color: #d31010; /* Rojo Inferno */
+  --card-bg: #1a1a1a;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Arial", sans-serif;
+}
+
+/* =========================================
+       2. ENCABEZADO (HEADER)
+       ========================================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 34px 15px;
+  background-color: var(--bg-color);
+  border-bottom: 2px solid var(--accent-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: auto;
+}
+
+.logo {
+  height: 55px;
+  width: auto;
+}
+
+.encabezado {
+  font-family: "Time Machino", sans-serif;
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--text-color);
+  text-align: center;
+  flex-grow: 1;
+}
+
+.menu-icon {
+  display: flex;
+  margin-left: 5vh;
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+/* =========================================
+       3. CARRUSEL VISUAL (HERO SLIDER)
+       ========================================= */
+.hero-slider {
+  width: 100%;
+  height: 40vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--card-bg);
+  margin-top: 0;
+}
+
+.slides-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.hero-slider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 20px 30px 20px;
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 25px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(211, 16, 16, 0.4);
+}
+
+/* =========================================
+       4. REDES SOCIALES
+       ========================================= */
+.hero-socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  margin-top: 30px;
+  padding-bottom: 20px;
+}
+
+.hero-socials a {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* =========================================
+       5. MENÚ DE CATEGORÍAS (SCROLL HORIZONTAL)
+       ========================================= */
+.categories-wrapper {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 0 15px;
+  margin-top: 0px;
+  border-bottom: 1px solid #222;
+  scrollbar-width: none;
+  position: sticky;
+  /* Top se calculará dinámicamente con JS, pero dejamos un valor por defecto */
+  top: 70px;
+  background-color: var(
+    --bg-color
+  ); /* Evita que el contenido de abajo se vea a través */
+  z-index: 999; /* 999 para que quede justo debajo del header que tiene 1000 */
+  transition:
+    transform 0.4s ease-in-out,
+    opacity 0.4s ease-in-out;
+}
+
+.categories-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.categories-wrapper.hidden-behind {
+  transform: translateY(-150%); /* Sube la barra para esconderla debajo del header */
+  opacity: 0;
+  pointer-events: none; /* Evita que se pueda clickear mientras está invisible */
+}
+
+.category-pill {
+  background: transparent;
+  border: none;
+  padding: 15px 15px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.category-pill.active {
+  color: var(--text-color);
+}
+
+.category-pill.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--accent-color);
+  box-shadow: 0 -2px 8px rgba(211, 16, 16, 0.6);
+}
+
+/* =========================================
+       6. ESTILOS DEL MENÚ (TARJETAS Y LISTAS)
+       ========================================= */
+.menu-section {
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.section-title {
+  padding: 30px 20px 15px 20px;
+  margin: 0;
+  font-family: "Time Machino", sans-serif;
+  font-size: 1.8rem;
+  color: var(--text-color);
+  letter-spacing: 1px;
+}
+
+.section-title span {
+  color: var(--accent-color);
+}
+
+.visual-card {
+  position: relative;
+  margin: 0 20px 20px 20px;
+  border-radius: 12px;
+  height: 220px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+.visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visual-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 10%,
+    rgba(0, 0, 0, 0.7) 60%,
+    transparent
+  );
+  padding: 25px 15px 15px 15px;
+  box-sizing: border-box;
+}
+
+.visual-card-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.badge-new {
+  background-color: var(--accent-color);
+  color: #fff;
+  font-size: 0.65rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  vertical-align: super;
+  margin-left: 10px;
+}
+
+.visual-card-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #ccc;
+  line-height: 1.4;
+  max-width: 85%;
+}
+
+.price-tag {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  color: var(--text-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.compact-list {
+  padding: 0 20px;
+}
+
+.compact-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px 0;
+  border-bottom: 1px solid #222;
+}
+
+.compact-item:last-child {
+  border-bottom: none;
+}
+
+.compact-img {
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.compact-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compact-info {
+  padding-left: 15px;
+  flex-grow: 1;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.compact-info h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.compact-info .price {
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.compact-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #999;
+  line-height: 1.3;
+}
+
+/* =========================================
+       7. MENÚ LATERAL (SIDEBAR) Y OVERLAY
+       ========================================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 250px;
+  height: 100vh;
+  background-color: #0a0a0a;
+  z-index: 2000;
+  transition: left 0.3s ease-in-out;
+  padding: 20px;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.close-btn {
+  align-self: flex-end;
+  font-size: 2.5rem;
+  color: #555;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.sidebar h2 {
+  font-family: "Time Machino", sans-serif;
+  color: var(--accent-color);
+  margin: 0 0 5px 0;
+  font-size: 1.8rem;
+}
+
+.sidebar p {
+  color: #888;
+  font-style: italic;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.sidebar hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin: 25px 0;
+  width: 100%;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar ul li {
+  margin-bottom: 25px;
+}
+
+.sidebar ul li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.sidebar ul li a:active {
+  color: var(--accent-color);
+}
+
+.sidebar-info {
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1500;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+/* =========================================
+       8. BOTÓN FLOTANTE WHATSAPP
+       ========================================= */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  transition: transform 0.2s;
+}
+
+.whatsapp-btn:active {
+  transform: scale(0.9);
+}
+
+/* =========================================
+       7. SECCIÓN DE UBICACIÓN Y HORARIO
+       ========================================= */
+.footer-info-section {
+  padding: 10px 20px 30px 20px;
+  margin-top: 30px;
+  border-top: 1px solid #222;
+}
+
+.info-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+}
+
+.schedule-day {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.schedule-time {
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.map-container {
+  width: 100%;
+  height: 250px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--accent-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Aplica un filtro visual para adaptar Google Maps al tema oscuro */
+  filter: grayscale(100%) invert(92%) contrast(120%);
+}
+
+/* =========================================
+       8. SECCIÓN DE RESEÑAS (TESTIMONIOS)
+       ========================================= */
+.reviews-section {
+  padding: 10px 0 40px 0;
+}
+
+.reviews-wrapper {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 0 20px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.reviews-wrapper::-webkit-scrollbar {
+  display: none; /* Oculta la barra de scroll en Chrome/Safari */
+}
+
+.review-card {
+  background-color: var(--card-bg);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 260px; /* Ancho fijo para obligarlas a deslizarse */
+  max-width: 260px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stars {
+  color: #ffd700; /* Dorado brillante para las 5 estrellas */
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  color: #ccc;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0 0 15px 0;
+}
+
+.review-author {
+  color: var(--text-color);
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-align: right; /* Alineamos el nombre a la derecha */
+}
+
+/* =========================================
+       9. FOOTER (COPYRIGHT)
+       ========================================= */
+.site-footer {
+  text-align: center;
+  padding: 25px 20px;
+  border-top: 1px solid #222;
+  background-color: #050505;
+  margin-bottom: 10px;
+}
+
+.site-footer p {
+  margin: 0;
+  color: #666; /* Texto gris muy sutil */
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.site-footer span {
+  color: var(--accent-color);
+}
+
+/* =========================================
+       9. ADAPTACIÓN PARA ESCRITORIO
+       ========================================= */
+@media (min-width: 1024px) {
+  .hero-slider {
+    height: 65vh;
+  }
+  .slide {
+    background-position: center center;
+  }
+  .footer-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+/* =========================================
+       10. ADAPTACIÓN PARA CELULARES (ESCALONADA)
+       ========================================= */
+
+/* 1er Nivel: Celulares grandes (iPhone Pro Max, Plus, etc. - hasta 435px) */
+@media (max-width: 435px) {
+  .logo {
+    height: 50px; /* Un poco más grande que en los pequeños */
+    margin-right: 8px;
+  }
+  .encabezado {
+    font-size: 1.2rem; /* Letra más grande para aprovechar la pantalla Max */
+  }
+  .menu-icon {
+    font-size: 1.7rem;
+  }
+  header {
+    padding: 37px 13px;
+  }
+}
